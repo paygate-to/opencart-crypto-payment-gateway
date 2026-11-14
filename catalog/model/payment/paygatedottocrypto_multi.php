@@ -11,7 +11,7 @@ class PaygatedottocryptoMulti extends Paygatedottocrypto {
 	/**
 	 * Payout wallet setting per network family accepted by crypto/multi-hosted-wallet.php.
 	 */
-	public const WALLETS = ['evm', 'btc', 'bitcoincash', 'ltc', 'doge', 'solana', 'trc20', 'xmr', 'zec', 'ton'];
+	public const WALLETS = ['evm', 'btc', 'bitcoincash', 'ltc', 'doge', 'solana', 'trc20', 'xmr', 'zec', 'ton', 'xrp'];
 
 	/**
 	 * @param array<string, mixed> $address

@@ -26,6 +26,7 @@ $_['entry_wallet_trc20']     = 'Tron Wallet (TRX, TRC20 USDT)';
 $_['entry_wallet_xmr']       = 'Monero Wallet (XMR)';
 $_['entry_wallet_zec']       = 'Zcash Wallet (ZEC)';
 $_['entry_wallet_ton']       = 'TON Wallet (Toncoin, TON USDT)';
+$_['entry_wallet_xrp']       = 'XRP Wallet (XRP Ledger: r..., r...?dt=TAG with a destination tag, or an X-address)';
 $_['entry_tolerance']        = 'Underpaid Tolerance';
 $_['entry_fees']             = 'Customer Pays Blockchain Fees';
 $_['entry_logo']             = 'Logo URL';
