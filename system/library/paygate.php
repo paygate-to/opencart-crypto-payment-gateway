@@ -3,8 +3,9 @@ namespace Opencart\System\Library\Extension\Paygatedottocrypto;
 /**
  * PayGate.to crypto API client, shared by the admin and catalog sides of the extension.
  *
- * - API host: the merchant's dedicated API endpoint (e.g. api-yourshop-1a2b….paygate.to) from the
- *   "API Domain" setting, or the shared api.paygate.to when that setting is empty or invalid.
+ * - API host: the merchant's dedicated API endpoint (e.g. api-yourshop-1a2b….paygate.to) or own API
+ *   domain from the "API Domain" setting. The shared api.paygate.to no longer accepts store traffic,
+ *   so without a valid setting no request is made (isConfigured() is false).
  * - Coin list: the live list from crypto/info.php, flattened into one map keyed by coin id
  *   ("btc", "erc20_usdc", "avax-c_usdc.e"); the API path of a coin is its id with "_" replaced by "/".
  * - Callback signature: every PayGate callback is signed with RSA-2048 / SHA-256 (PKCS#1 v1.5) over
@@ -13,8 +14,6 @@ namespace Opencart\System\Library\Extension\Paygatedottocrypto;
  * @package Opencart\System\Library\Extension\Paygatedottocrypto
  */
 class Paygate {
-	public const DEFAULT_API_HOST = 'api.paygate.to';
-	public const DEFAULT_CHECKOUT_HOST = 'checkout.paygate.to';
 
 	private string $host;
 
@@ -22,11 +21,62 @@ class Paygate {
 	 * @param string $api_domain "API Domain" setting value (may be empty)
 	 */
 	public function __construct(string $api_domain = '') {
-		$this->host = self::normaliseHost($api_domain, self::DEFAULT_API_HOST);
+		$this->host = self::apiHost($api_domain);
 	}
 
 	/**
-	 * Host actually used for API calls.
+	 * Whether a usable API endpoint is set (dedicated api-….paygate.to or the merchant's own API domain).
+	 *
+	 * @return bool
+	 */
+	public function isConfigured(): bool {
+		return $this->host !== '';
+	}
+
+	/**
+	 * API host for an "API Domain" setting: a dedicated PayGate endpoint or your own API domain.
+	 * '' when empty, invalid, or another PayGate address such as the shared api.paygate.to.
+	 *
+	 * @param string $value
+	 *
+	 * @return string
+	 */
+	public static function apiHost(string $value): string {
+		$host = self::normaliseHost($value, '');
+
+		if (preg_match('/^api-(?:[a-z0-9]{1,34}-)?[0-9a-f]{24}\.paygate\.to$/', $host)) {
+			return $host;
+		}
+
+		return self::isPayGateHost($host) ? '' : $host;
+	}
+
+	/**
+	 * Your own hosted checkout domain; PayGate addresses such as checkout.paygate.to are not accepted ('' when not set up).
+	 *
+	 * @param string $value
+	 *
+	 * @return string
+	 */
+	public static function checkoutHost(string $value): string {
+		$host = self::normaliseHost($value, '');
+
+		return self::isPayGateHost($host) ? '' : $host;
+	}
+
+	/**
+	 * PayGate's own addresses (paygate.to / paygate.sbs and their subdomains).
+	 *
+	 * @param string $host
+	 *
+	 * @return bool
+	 */
+	public static function isPayGateHost(string $host): bool {
+		return $host === 'paygate.to' || $host === 'paygate.sbs' || (bool)preg_match('/\.paygate\.(to|sbs)$/', $host);
+	}
+
+	/**
+	 * Host actually used for API calls ('' when no API endpoint is set).
 	 *
 	 * @return string
 	 */
@@ -64,6 +114,10 @@ class Paygate {
 	 * @return array<mixed>|null
 	 */
 	public function get(string $path, array $query = []): ?array {
+		if ($this->host === '') {
+			return null;
+		}
+
 		$url = 'https://' . $this->host . '/crypto/' . $path . ($query ? '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986) : '');
 
 		return $this->request($url);
@@ -78,6 +132,10 @@ class Paygate {
 	 * @return array<mixed>|null
 	 */
 	public function postJson(string $path, array $payload): ?array {
+		if ($this->host === '') {
+			return null;
+		}
+
 		return $this->request('https://' . $this->host . '/crypto/' . $path, (string)json_encode($payload));
 	}
 

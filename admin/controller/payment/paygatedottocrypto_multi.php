@@ -108,8 +108,9 @@ class PaygatedottocryptoMulti extends Paygatedottocrypto {
 		foreach (['checkout_domain', 'api_domain'] as $key) {
 			$value = trim((string)($post['payment_paygatedottocrypto_multi_' . $key] ?? ''));
 
-			if ($value !== '' && Paygate::normaliseHost($value, '') === '') {
-				$json['error'][$key] = $this->language->get('error_domain');
+			// Both required: your own checkout domain, and a dedicated endpoint or your own API domain
+			if (($key === 'checkout_domain' ? Paygate::checkoutHost($value) : Paygate::apiHost($value)) === '') {
+				$json['error'][$key] = $this->language->get('error_' . $key);
 			}
 
 			$settings['payment_paygatedottocrypto_multi_' . $key] = $value === '' ? '' : Paygate::normaliseHost($value, '');

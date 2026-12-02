@@ -83,6 +83,11 @@ class Paygatedottocrypto extends \Opencart\System\Engine\Controller {
 			$json['error'] = $this->language->get('error_coin');
 		}
 
+		// The store's own API endpoint is required (the shared api.paygate.to no longer accepts store payments)
+		if (!$json && !(new Paygate((string)$this->config->get('payment_paygatedottocrypto_api_domain')))->isConfigured()) {
+			$json['error'] = $this->language->get('error_not_configured');
+		}
+
 		if (!$json) {
 			$order_id = (int)$order_info['order_id'];
 			$coin = $coins[$coin_id];

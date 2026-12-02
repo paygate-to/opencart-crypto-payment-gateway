@@ -13,7 +13,7 @@ OpenCart Crypto Payment Gateway Instant Payouts. No KYC crypto payment gateway e
 - Payment confirmations signed by PayGate.to and verified by the module: orders are marked paid by themselves.
 - Choose who pays the blockchain fee: you or the customer.
 - If a customer sends the wrong token or uses the wrong network, supported tokens are still forwarded to you automatically.
-- Works with your own checkout domain and a free dedicated API endpoint ([custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/)).
+- Requires a free dedicated API endpoint, plus your own checkout domain for Multicoin ([custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/)). The shared api.paygate.to and checkout.paygate.to no longer accept store payments.
 - Fees: **1% flat rate + blockchain fees**.
 - If the customer sends less than the order total, the rest can be sent to the same address and both payments are added up.
 
@@ -61,8 +61,8 @@ OpenCart Crypto Payment Gateway Instant Payouts. No KYC crypto payment gateway e
 |---|---|---|
 | Accepted Coins (Individual) | Tick a coin and enter its payout wallet. | none |
 | Payout wallets (Multicoin) | EVM, BTC, BCH, LTC, DOGE, SOL, TRX/TRC20, XMR, ZEC, TON, XRP (`r…`, `r…?dt=TAG` or an X-address). | empty |
-| API Domain | Your dedicated API endpoint. | empty (uses api.paygate.to) |
-| Custom Domain (Multicoin) | Domain of the hosted checkout page. | checkout.paygate.to |
+| API Domain | Required. Your free dedicated API endpoint (api-….paygate.to) or your own API domain. | none |
+| Custom Domain (Multicoin) | Required for Multicoin. Your own domain for the hosted checkout page, e.g. checkout.yourdomain.com. | none |
 | Underpaid Tolerance | Accept payments slightly below the total (0–10%). | 1% |
 | Customer Pays Blockchain Fees | Add the estimated network fee. | off |
 | Order Status (awaiting / paid / underpaid) | Statuses for each stage. | Pending / Processing / Failed |

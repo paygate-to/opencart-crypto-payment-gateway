@@ -12,6 +12,7 @@ $_['button_confirm']         = 'Confirm Order';
 // Error
 $_['error_order']            = 'Order not found. Please refresh the page and try again.';
 $_['error_payment_method']   = 'Payment method is incorrect!';
+$_['error_not_configured']   = 'This payment method is not set up yet. Please choose another payment method or contact us.';
 $_['error_paid']             = 'This order is already paid.';
 $_['error_started']          = 'A payment was already received for this order. Please contact the store.';
 $_['error_wallet']           = 'No payout wallet is configured, please contact the store.';

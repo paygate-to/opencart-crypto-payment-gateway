@@ -41,8 +41,8 @@ $_['entry_status']           = 'Status';
 $_['entry_sort_order']       = 'Sort Order';
 
 // Help
-$_['help_checkout_domain']   = 'Domain of the hosted checkout page. Leave empty to use checkout.paygate.to, or use your own domain from the custom domain guide at paygate.to/white-label-api-custom-domain-guide/';
-$_['help_api_domain']        = 'Your dedicated API endpoint from paygate.to (get it at paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint). Leave empty to use the shared api.paygate.to.';
+$_['help_checkout_domain']   = 'Required. Your own domain for the hosted checkout page, for example checkout.yourdomain.com, from the custom domain guide at paygate.to/white-label-api-custom-domain-guide/. PayGate addresses such as checkout.paygate.to are no longer accepted.';
+$_['help_api_domain']        = 'Required. Your free dedicated API endpoint from paygate.to (get it at paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint), or your own API domain. The shared api.paygate.to is no longer accepted.';
 $_['help_wallets']           = 'Fill in at least one wallet. Networks without a wallet are not offered on the hosted page.';
 $_['help_tolerance']         = 'Accept a payment that is slightly below the order total. Crypto rates move, so 1% or more is recommended.';
 $_['help_fees']              = 'Add the estimated blockchain fee to the amount the customer must send.';
@@ -52,7 +52,8 @@ $_['help_order_status']      = 'Set when the customer confirms the order and is 
 
 // Error
 $_['error_permission']       = 'Warning: You do not have permission to modify PayGate.to Crypto (Multicoin)!';
-$_['error_domain']           = 'Enter a domain name only, for example checkout.yourdomain.com';
+$_['error_checkout_domain']  = 'Required: enter your own checkout domain, for example checkout.yourdomain.com. PayGate addresses such as checkout.paygate.to are no longer accepted.';
+$_['error_api_domain']       = 'Required: enter your dedicated API endpoint, for example api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to, or your own API domain. The shared api.paygate.to is no longer accepted.';
 $_['error_wallet_format']    = 'Wallet address looks invalid.';
 $_['error_no_wallet']        = 'Warning: Enter at least one payout wallet, otherwise no cryptocurrency can be offered at checkout.';
 $_['error_logo']             = 'Enter a full https:// image URL.';

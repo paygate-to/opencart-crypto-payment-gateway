@@ -118,7 +118,8 @@ class Paygatedottocrypto extends \Opencart\System\Engine\Controller {
 
 		$api_domain = trim((string)($post['payment_paygatedottocrypto_api_domain'] ?? ''));
 
-		if ($api_domain !== '' && Paygate::normaliseHost($api_domain, '') === '') {
+		// Required: a dedicated endpoint (api-….paygate.to) or your own API domain; the shared api.paygate.to is no longer accepted
+		if (Paygate::apiHost($api_domain) === '') {
 			$json['error']['api_domain'] = $this->language->get('error_api_domain');
 		}
 

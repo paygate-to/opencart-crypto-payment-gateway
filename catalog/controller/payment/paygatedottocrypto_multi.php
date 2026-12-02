@@ -57,6 +57,11 @@ class PaygatedottocryptoMulti extends \Opencart\System\Engine\Controller {
 			$json['error'] = $this->language->get('error_wallet');
 		}
 
+		// The store's own API endpoint and checkout domain are required (the shared PayGate addresses no longer accept store payments)
+		if (!$json && (!(new Paygate((string)$this->config->get('payment_paygatedottocrypto_multi_api_domain')))->isConfigured() || Paygate::checkoutHost((string)$this->config->get('payment_paygatedottocrypto_multi_checkout_domain')) === '')) {
+			$json['error'] = $this->language->get('error_not_configured');
+		}
+
 		if (!$json) {
 			$order_id = (int)$order_info['order_id'];
 			$fees_on = (bool)$this->config->get('payment_paygatedottocrypto_multi_fees');
@@ -143,7 +148,7 @@ class PaygatedottocryptoMulti extends \Opencart\System\Engine\Controller {
 	}
 
 	/**
-	 * Hosted checkout URL, on your custom checkout domain when one is set.
+	 * Hosted checkout URL, on your own checkout domain.
 	 *
 	 * @param string $token  payment_token exactly as returned by PayGate (already URL-encoded)
 	 * @param bool   $fees_on
@@ -151,9 +156,9 @@ class PaygatedottocryptoMulti extends \Opencart\System\Engine\Controller {
 	 * @return string
 	 */
 	private function hostedUrl(string $token, bool $fees_on): string {
-		$domain = Paygate::normaliseHost((string)$this->config->get('payment_paygatedottocrypto_multi_checkout_domain'), Paygate::DEFAULT_CHECKOUT_HOST);
+		$domain = Paygate::checkoutHost((string)$this->config->get('payment_paygatedottocrypto_multi_checkout_domain'));
 
-		$url = 'https://' . $domain . '/crypto/hosted.php?payment_token=' . $token . '&add_fees=' . ($fees_on ? '1' : '0');
+		$url = 'https://' . $domain . '/crypto/hosted.php?payment_token=' . $token . '&add_fees=' . ($fees_on ? '1' : '0') . '&domain=' . rawurlencode($domain);
 
 		foreach (['logo' => 'logo', 'background' => 'background_color', 'theme' => 'theme_color', 'button' => 'button_color'] as $param => $setting) {
 			$value = trim(html_entity_decode((string)$this->config->get('payment_paygatedottocrypto_multi_' . $setting), ENT_QUOTES, 'UTF-8'));

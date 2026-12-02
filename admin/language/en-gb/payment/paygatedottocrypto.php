@@ -29,7 +29,7 @@ $_['entry_status']         = 'Status';
 $_['entry_sort_order']     = 'Sort Order';
 
 // Help
-$_['help_api_domain']      = 'Your dedicated API endpoint from paygate.to (get it at paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint). Leave empty to use the shared api.paygate.to.';
+$_['help_api_domain']      = 'Required. Your free dedicated API endpoint from paygate.to (get it at paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint), or your own API domain. The shared api.paygate.to is no longer accepted.';
 $_['help_tolerance']       = 'Accept a payment that is slightly below the order total. Crypto rates move, so 1% or more is recommended.';
 $_['help_fees']            = 'Add the estimated blockchain fee to the amount the customer must send.';
 $_['help_coins']           = 'The coin list and icons are loaded live from PayGate. Tick a coin and enter the wallet that should receive its payouts. Coins without a wallet are not offered at checkout.';
@@ -54,7 +54,7 @@ $_['column_date']          = 'Last Update';
 
 // Error
 $_['error_permission']     = 'Warning: You do not have permission to modify PayGate.to Crypto (Individual Coins)!';
-$_['error_api_domain']     = 'Enter a domain name only, for example api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to';
+$_['error_api_domain']     = 'Required: enter your dedicated API endpoint, for example api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to, or your own API domain. The shared api.paygate.to is no longer accepted.';
 $_['error_wallet_format']  = 'Wallet address looks invalid.';
 $_['error_no_coin']        = 'Warning: Enable at least one coin and enter its payout wallet address, otherwise no cryptocurrency can be offered at checkout.';
 $_['error_coin_list']      = 'Could not load the coin list from PayGate right now. Please reload this page in a moment, or check your server\'s outbound HTTPS connection and the API Domain above. Coins you already set up are shown below and kept when you save.';
