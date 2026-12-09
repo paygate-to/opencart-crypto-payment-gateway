@@ -14,6 +14,7 @@ OpenCart Crypto Payment Gateway Instant Payouts. No KYC crypto payment gateway e
 - Choose who pays the blockchain fee: you or the customer.
 - If a customer sends the wrong token or uses the wrong network, supported tokens are still forwarded to you automatically.
 - Requires a free dedicated API endpoint, plus your own checkout domain for Multicoin ([custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/)). The shared api.paygate.to and checkout.paygate.to no longer accept store payments.
+- No domain name? Use the free `workers.dev` address of a Cloudflare worker as your checkout domain, for example `paygate-api.your-subdomain.workers.dev` ([no-domain setup with screenshots](https://paygate.to/white-label-api-custom-domain-guide/#no-domain)).
 - Fees: **1% flat rate + blockchain fees**.
 - If the customer sends less than the order total, the rest can be sent to the same address and both payments are added up.
 
