@@ -25,6 +25,7 @@ OpenCart Crypto Payment Gateway Instant Payouts. No KYC crypto payment gateway e
 - **OpenCart 4.0.2.0 or newer**
 - A public store with outbound HTTPS (the coin list is loaded live) and PHP OpenSSL
 - A wallet address for each coin you want to accept
+- A free [dedicated API endpoint](https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint), plus your own checkout domain (or the free `workers.dev` address of a Cloudflare worker) for the hosted multi-coin page ([custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/), [no-domain setup](https://paygate.to/white-label-api-custom-domain-guide/#no-domain)).
 
 ## Installation
 
@@ -38,13 +39,13 @@ OpenCart Crypto Payment Gateway Instant Payouts. No KYC crypto payment gateway e
 
    ![The two crypto payment methods](docs/screenshots/oc-crypto-03-payments.png)
 
-5. **Individual Coins**: in **Accepted Coins**, tick each coin and paste its payout wallet. Check the three order statuses (Pending / Processing / Failed), turn **Status** on and **Save**.
+5. **Individual Coins**: enter your dedicated API endpoint in **API Domain** (required), then in **Accepted Coins** tick each coin and paste its payout wallet. Check the three order statuses (Pending / Processing / Failed), turn **Status** on and **Save**.
 
    ![Accepted Coins table](docs/screenshots/oc-crypto-06-coin-table.png)
 
-6. **Multicoin (optional)**: fill in the payout wallets, including **Solana Wallet (SOL and Solana tokens)**, **Monero Wallet (XMR)**, **Zcash Wallet (ZEC)** and **Bitcoin Wallet (BTC)**. Turn **Status** on and **Save**.
+6. **Multicoin (optional)**: enter your own checkout domain in **Custom Domain** and your endpoint in **API Domain** (both required), then fill in the payout wallets, including **Solana Wallet (SOL and Solana tokens)**, **Monero Wallet (XMR)**, **Zcash Wallet (ZEC)** and **Bitcoin Wallet (BTC)**. Turn **Status** on and **Save**.
 
-   ![Multicoin payout wallets](docs/screenshots/oc-crypto-08-multicoin.png)
+   ![Multicoin: Custom Domain, API Domain and payout wallets](docs/screenshots/oc-crypto-08-multicoin.png)
 
 7. **Test**: the customer picks a coin and is taken to the payment page on your own store: QR code, amount, address with a Copy button and a live status. The amount is guaranteed for 3 hours.
 
