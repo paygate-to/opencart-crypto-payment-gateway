@@ -135,7 +135,9 @@ class Paygatedottocrypto extends \Opencart\System\Engine\Controller {
 		$map = $this->coinMap($api_domain, true) + $saved;
 
 		// No coin table in the form (coin list unavailable): the saved coins are kept as they are.
-		if (isset($post['payment_paygatedottocrypto_coins']) && is_array($post['payment_paygatedottocrypto_coins'])) {
+		$coin_table = isset($post['payment_paygatedottocrypto_coins']) && is_array($post['payment_paygatedottocrypto_coins']);
+
+		if ($coin_table) {
 			$posted = $post['payment_paygatedottocrypto_coins'];
 		} else {
 			$posted = $saved;
@@ -175,7 +177,8 @@ class Paygatedottocrypto extends \Opencart\System\Engine\Controller {
 			}
 		}
 
-		if (!empty($post['payment_paygatedottocrypto_status']) && !$usable) {
+		// The coin table only appears once the API Domain is saved, so the first save is not blocked for missing coins.
+		if (!empty($post['payment_paygatedottocrypto_status']) && !$usable && $coin_table) {
 			$json['error']['warning'] = $this->language->get('error_no_coin');
 		}
 
@@ -200,6 +203,11 @@ class Paygatedottocrypto extends \Opencart\System\Engine\Controller {
 			$this->model_setting_setting->editSetting('payment_paygatedottocrypto', $settings);
 
 			$json['success'] = $this->language->get('text_success');
+
+			// First save of the API Domain: reload so the live coin list is shown to choose coins and wallets.
+			if (!$coin_table && !$usable) {
+				$json['redirect'] = str_replace('&amp;', '&', $this->url->link('extension/paygatedottocrypto/payment/paygatedottocrypto', 'user_token=' . $this->session->data['user_token']));
+			}
 		}
 
 		$this->response->addHeader('Content-Type: application/json');
